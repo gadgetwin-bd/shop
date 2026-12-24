@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Gadget WIN Shop</title>
 <meta name="description" content="Gadget WIN — স্মার্ট গ্যাজেট, ইয়ারবাড, পাওয়ার ব্যাংক ও মোবাইল অ্যাক্সেসরিজ। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।">
 <meta name="theme-color" content="#121212">
@@ -10,11 +10,11 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"></noscript>
 <style>
 /* Layout idea: app-style storefront, greeting + search, promo slider, round categories, product grid, floating pill nav. Single light theme by choice. */
 :root{--ink:#121212;--paper:#f4f3f0;--card:#fff;--orange:#ff7a00;--orange-d:#d96400;--line:#e7e4de;--muted:#6a6862;--ok:#1b8a4b;--bad:#c9302c;--r:18px;color-scheme:light}
-*{box-sizing:border-box}html,body{margin:0}
+*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{background:var(--paper);color:var(--ink);font-family:'Hind Siliguri','Poppins',system-ui,sans-serif;font-size:15px;line-height:1.45;padding-bottom:110px}
 h1,h2,h3{font-family:'Poppins','Hind Siliguri',sans-serif;margin:0;text-wrap:balance}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -48,8 +48,8 @@ img{max-width:100%}
 .slide .txt{position:relative;padding:22px;color:#fff;max-width:70%}
 .slide.img .txt{text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .slide.img{aspect-ratio:2.2/1;min-height:0}
-.b4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.b4 a,.b4 button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:10px 8px;border-radius:12px;color:#fff;font:600 15px Poppins,'Hind Siliguri',sans-serif;text-decoration:none;border:0}
+.b4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.b4 a,.b4 button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 6px;border-radius:12px;color:#fff;font:600 14px Poppins,'Hind Siliguri',sans-serif;text-decoration:none;border:0}
 .b4a{background:#f58a21}.b4b{background:#061f1b}.b4c{background:#1faa5f}.b4d{background:#1f3a8f}
 .b4 a:hover,.b4 button:hover{filter:brightness(1.1)}
 .hero{background:linear-gradient(120deg,#151515 0%,#151515 55%,var(--orange) 55.2%,#ff9a3c 100%);display:flex;align-items:center}
@@ -120,8 +120,8 @@ img{max-width:100%}
 .page h1{font-size:22px;margin-bottom:10px}.page h3{margin:16px 0 4px;font-size:16px}.page p,.page li{max-width:68ch;color:#33322e}
 .back{display:inline-flex;align-items:center;gap:6px;margin:6px 0 8px;font-weight:600;color:var(--muted)}
 .back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.pd{display:grid;gap:18px;grid-template-columns:1fr;margin-top:4px}
-@media(min-width:760px){.pd{grid-template-columns:1fr 1fr}}
+.pd{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:4px}.pd>*,.info,.gal{min-width:0;max-width:100%}.info{overflow-wrap:anywhere}.info .row>*{min-width:0}
+@media(min-width:760px){.pd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .gal .main{aspect-ratio:1;border-radius:var(--r);background:#fff;overflow:hidden;display:grid;place-items:center;font:700 60px Poppins;color:#c9c5ba}
 .gal .main img{width:100%;height:100%;object-fit:contain}
 .thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
@@ -243,10 +243,10 @@ img{max-width:100%}
 <div class="app" id="root"></div>
 <nav class="nav" id="nav" aria-label="মেইন মেনু"></nav>
 <div id="modal-host"></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
-<script src="app.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script defer src="firebase-config.js"></script>
+<script defer src="app.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body></html>
