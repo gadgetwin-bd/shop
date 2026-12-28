@@ -39,18 +39,22 @@ a.nlink{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .btn.lk{padding:4px 9px;min-height:0;font-size:12px;white-space:nowrap}
 
 
-.promo{grid-column:1/-1;position:relative;overflow:hidden;border-radius:22px;padding:22px 16px 18px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#e0222a 0%,#b3131a 45%,#7d0a10 100%);box-shadow:0 10px 26px rgba(125,10,16,.35),inset 0 0 0 1.5px rgba(255,214,120,.55)}
-.promo:after{content:"";position:absolute;inset:7px;border-radius:16px;border:1px solid rgba(255,214,120,.35);pointer-events:none}
-.pm-ray{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.07) 0 6deg,transparent 6deg 14deg);animation:pmspin 40s linear infinite;pointer-events:none}
-.pm-in{position:relative;z-index:1}
-.pm-l1{font-size:15px;font-weight:600;line-height:1.4;text-shadow:0 1px 2px rgba(0,0,0,.3)}
-.pm-big{font:800 46px/1.15 'Hind Siliguri',Poppins,sans-serif;margin:4px 0 0;background:linear-gradient(180deg,#fff6d6 0%,#ffd45c 55%,#f0a41c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(90,10,10,.55))}
-.pm-l2{font:800 28px/1.2 'Hind Siliguri',Poppins,sans-serif;text-shadow:0 2px 4px rgba(0,0,0,.35);margin-top:-2px}
-.pm-rb{display:inline-block;margin:12px 0 10px;padding:7px 16px;border-radius:12px;font-weight:700;font-size:14px;color:#6d0a0f;background:linear-gradient(180deg,#fff2c4,#f7c948 60%,#e9ad22);box-shadow:0 3px 0 #8a1a1a,0 6px 12px rgba(0,0,0,.3)}
-.pm-ft{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#ffe7b0;font-weight:600}.pm-ft img{height:20px;width:auto;border-radius:4px;background:#fff;padding:2px}
-@keyframes pmspin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.pm-ray{animation:none}}
-@media(max-width:350px){.pm-big{font-size:38px}.pm-l2{font-size:24px}}
+.offer{grid-column:1/-1;background:linear-gradient(180deg,#fff,#f6f8fb);border:1px solid #e3e7ee;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(20,30,50,.08);display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.of-pill{display:inline-block;background:#fff1e3;border:1px solid #ffd2a8;color:#c25a00;font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:99px}
+.of-h{font:800 25px/1.25 'Hind Siliguri',Poppins,sans-serif;color:#111827;margin:10px 0 4px}
+.of-sub{margin:0 0 12px;color:#4b5563;font-size:13.5px;line-height:1.5}
+.of-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.of-s{background:#fff;border:1px solid #dfe3ea;border-radius:14px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px rgba(20,30,50,.05)}
+.of-i{height:56px;border-radius:10px;display:grid;place-items:center;margin-bottom:6px}.of-i img{height:48px;width:48px}.of-i.ph{background-size:cover;background-position:center}
+.of-s b{display:block;font-size:12px;line-height:1.3;color:#111827}.of-s span{display:block;font-size:10.5px;color:#6b7280;margin-top:2px;line-height:1.3}
+.of-tk{border-radius:16px;overflow:hidden;border:1.5px solid #f06b00;background:#fff4ea;text-align:center;position:relative;box-shadow:0 6px 16px rgba(240,107,0,.18)}
+.of-t1{background:#ff7a00;color:#fff;padding:12px 8px}.of-t1 b{display:block;font:800 28px/1.2 'Hind Siliguri',Poppins,sans-serif}.of-t1 span{font-size:13px;opacity:.95}
+.of-t2{padding:10px;border-top:2px dashed #f2b27d;position:relative}.of-t2 em{font-style:normal;display:inline-block;background:#ffe3cb;color:#b45309;padding:5px 14px;border-radius:99px;font-size:12px;font-weight:600}
+.of-ft{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;color:#374151;border-top:1px solid #e3e7ee;padding-top:12px}
+.of-bt{margin-left:auto;background:#ffe3cb;color:#b45309;font-weight:700;padding:7px 14px;border-radius:10px;text-decoration:none;white-space:nowrap}
+@media(min-width:700px){.offer{grid-template-columns:minmax(0,1fr) 200px;align-items:center}.of-ft{grid-column:1/-1}}
+.of-ol,.of-ul{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
+.of-r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.of-r.b{font-weight:700}
 </style>
 <style>
 .app{max-width:1040px;margin:0 auto;padding:0 16px}

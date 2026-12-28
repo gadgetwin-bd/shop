@@ -177,7 +177,7 @@ function navBar(v){
  const n=$("nav");n.replaceChildren();
  const items=[["home","হোম","home"],["shop","শপ","grid"],["cart","কার্ট","cart"],["menu","মেনু","menu"]];
  if(S.editor)items.push(["admin-panel","অ্যাডমিন","admin"]);
- const cur=v.startsWith("p-")?"shop":["track","about","contact","delivery-return","privacy","terms"].includes(v)?"menu":v==="checkout"||v==="done"?"cart":v;
+ const cur=v.startsWith("p-")?"shop":["offer","track","about","contact","delivery-return","privacy","terms"].includes(v)?"menu":v==="checkout"||v==="done"?"cart":v;
  for(const [k,l,i] of items){const a=h("a",{href:"#"+k,class:cur===k?"on":"","aria-label":l},ico(i),h("span",{class:"n",text:l}));
   if(k==="cart"&&cartCount())a.append(h("span",{class:"badge",text:cartCount()}));n.append(a)}}
 
@@ -206,17 +206,41 @@ function emptyShop(){
  if(S.noConfig)return h("div",{class:"empty"},h("b",{text:"সেটআপ বাকি আছে"}),"firebase-config.js ফাইলে Firebase তথ্য বসান (SETUP গাইড দেখুন)।");
  return h("div",{class:"empty"},h("b",{text:S.editor?"এখনো কোনো প্রোডাক্ট নেই":"নতুন প্রোডাক্ট শীঘ্রই আসছে"}),S.editor?h("div",{},"অ্যাডমিন প্যানেল থেকে প্রথম প্রোডাক্ট যোগ করুন।",h("br"),h("a",{class:"btn sm",style:"margin-top:12px",href:"#admin-panel",text:"প্রোডাক্ট যোগ করুন"})):"")}
 function bnum(n){return String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d])}
+function bnum(n){return String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d])}
+const PM_IC1="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%2230%22%20height%3D%2256%22%20rx%3D%226%22%20fill%3D%22%23e8ecf2%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2212%22%20width%3D%2220%22%20height%3D%2236%22%20rx%3D%222%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2254%22%20r%3D%222%22%20fill%3D%22%231f2937%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%2226%22%20width%3D%2226%22%20height%3D%2220%22%20rx%3D%225%22%20fill%3D%22%23ffb06b%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%2232%22%20width%3D%2212%22%20height%3D%228%22%20rx%3D%223%22%20fill%3D%22%23ff7a00%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M18%2022l8-6%206%208-8%208z%22%20fill%3D%22%23ff7a00%22%20opacity%3D%22.9%22%2F%3E%3C%2Fsvg%3E",PM_IC2="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2030L30%208h20l6%206v20L34%2056%208%2030z%22%20fill%3D%22%23ffd9b8%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2222%22%20r%3D%224%22%20fill%3D%22%23fff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M26%2040l14-14%22%20stroke%3D%22%23ff7a00%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2228%22%20r%3D%223%22%20fill%3D%22%23ff7a00%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2240%22%20r%3D%223%22%20fill%3D%22%23ff7a00%22%2F%3E%3C%2Fsvg%3E";
+function promoCfg(){const P=S.pay||{};if(!P.advOn)return null;const dsc=Math.max(0,Math.round(+P.advAmt)||0);if(!dsc)return null;return{dsc,adv:+P.advFix>0?Math.round(+P.advFix):0,P}}
 function promoCard(){
- const P=S.pay||{};if(!P.advOn)return null;const dsc=Math.max(0,Math.round(+P.advAmt)||0);if(!dsc)return null;
- const adv=+P.advFix>0?Math.round(+P.advFix):0,lg=safeImg(P.bkashLogo);
- return h("div",{class:"promo",role:"note"},
-  h("div",{class:"pm-ray","aria-hidden":"true"}),
-  h("div",{class:"pm-in"},
-   h("div",{class:"pm-l1",text:adv?"ডেলিভারি চার্জ "+bnum(adv)+" টাকা অ্যাডভান্স করলে":"ডেলিভারি চার্জ অ্যাডভান্স করলে"}),
-   h("div",{class:"pm-big",text:bnum(dsc)+" টাকা"}),
-   h("div",{class:"pm-l2",text:"ডিসকাউন্ট!"}),
-   h("div",{class:"pm-rb",text:"প্রোডাক্টের মূল প্রাইস থেকে পাবেন"}),
-   h("div",{class:"pm-ft"},lg?h("img",{src:lg,alt:"",loading:"lazy"}):null,h("span",{text:"সরাসরি বিকাশ পেমেন্টে"}))))}
+ const c=promoCfg();if(!c)return null;const dsc=c.dsc,adv=c.adv,a=adv?bnum(adv)+"৳":"চার্জ";
+ const st=(im,t1,t2,photo)=>h("div",{class:"of-s"},h("div",{class:"of-i"+(photo?" ph":""),style:photo?"background-image:url("+im+")":null},photo?null:h("img",{src:im,alt:""})),h("b",{text:t1}),h("span",{text:t2}));
+ return h("div",{class:"offer",role:"note"},
+  h("div",{class:"of-main"},
+   h("span",{class:"of-pill",text:"🎁 বিশেষ সুবিধা • ডেলিভারি অফার"}),
+   h("div",{class:"of-h",text:(adv?bnum(adv)+"৳ অগ্রিমে ":"অগ্রিমে ")+bnum(dsc)+"৳ সরাসরি ছাড়!"}),
+   h("p",{class:"of-sub",text:"ডেলিভারি চার্জ অগ্রিম পেমেন্ট করলে পণ্যের মূল দাম থেকে "+bnum(dsc)+" টাকা ছাড় পাবেন।"}),
+   h("div",{class:"of-steps"},st(PM_IC1,"১. অগ্রিম "+a+" দিন","বিকাশ বা নগদ পেমেন্ট"),st(PM_IC2,"২. "+bnum(dsc)+"৳ সরাসরি ছাড়","পণ্যের মূল দাম থেকে কমবে"),st("offer-delivery.jpg","৩. বাকি টাকা ডেলিভারিতে","পণ্য হাতে পেয়ে পরিশোধ",true))),
+  h("div",{class:"of-tk"},h("div",{class:"of-t1"},h("b",{text:"৳"+bnum(dsc)+" ছাড়"}),h("span",{text:"মূল দামে সরাসরি"})),h("div",{class:"of-t2"},h("em",{text:(adv?bnum(adv)+"৳ ":"")+"অগ্রিমে প্রযোজ্য"}))),
+  h("div",{class:"of-ft"},h("span",{text:"✓ কোনো লুকানো চার্জ নেই"}),h("span",{text:"✓ ১০০% নিরাপদ পেমেন্ট"}),h("a",{class:"of-bt",href:"#offer",text:"বিস্তারিত দেখুন →"})))}
+function vOffer(){
+ const c=promoCfg(),f=h("div",{},header(),backBtn("হোমে ফিরুন","#home"));
+ if(!c){f.append(h("div",{class:"box empty"},h("b",{text:"এই অফারটি এখন চালু নেই"}),h("a",{class:"btn sm",href:"#shop",style:"margin-top:10px",text:"শপে যান"})));return f}
+ const sub=1000,d=+S.main.outside||0,disc=Math.min(c.dsc,sub),total=sub+d-disc,adv=c.adv>0?Math.min(c.adv,total):d,due=total-adv,M=n=>bnum(money(n))+" টাকা";
+ const row=(k,v,b)=>h("div",{class:"of-r"+(b?" b":"")},h("span",{text:k}),h("span",{text:v}));
+ f.append(h("div",{class:"sec",style:"margin-top:0"},h("h2",{text:"অগ্রিমে সরাসরি ছাড় — বিস্তারিত"})),
+  h("div",{class:"box"},h("h3",{text:"অফারটি কী?"}),h("p",{text:"আপনি ডেলিভারি চার্জ আগেই বিকাশ বা নগদে অগ্রিম পাঠালে পণ্যের মূল দাম থেকে "+bnum(c.dsc)+" টাকা ছাড় পাবেন। বাকি টাকা পণ্য হাতে পেয়ে দেবেন।"})),
+  h("div",{class:"box"},h("h3",{text:"কীভাবে নেবেন?"}),h("ol",{class:"of-ol"},[
+   "পছন্দের পণ্য কার্টে যোগ করে চেকআউটে যান।",
+   "পেমেন্ট পদ্ধতিতে বিকাশ বা নগদ বেছে নিন। অগ্রিমের পরিমাণ ও নম্বর ওখানেই দেখতে পাবেন।",
+   "অগ্রিম পাঠিয়ে ট্রানজেকশন আইডি লিখে অর্ডার করুন।",
+   "পণ্য হাতে পেয়ে বাকি টাকা পরিশোধ করুন।"].map(x=>h("li",{text:x})))),
+  h("div",{class:"box"},h("h3",{text:"উদাহরণ (ঢাকার বাইরে, ১,০০০ টাকার পণ্য)"}),
+   row("পণ্যের দাম",M(sub)),row("ডেলিভারি চার্জ",M(d)),row("অগ্রিম ছাড়","− "+M(disc)),row("মোট",M(total),1),row("এখন অগ্রিম পাঠাবেন",M(adv)),row("ডেলিভারির সময় দেবেন",M(due),1),
+   h("p",{class:"note",text:"ঢাকার ভেতরে ডেলিভারি চার্জ আলাদা হওয়ায় সংখ্যা একটু বদলাবে। চেকআউটে আপনার হিসাব আগেই দেখতে পাবেন।"})),
+  h("div",{class:"box"},h("h3",{text:"শর্ত"}),h("ul",{class:"of-ul"},[
+   "ছাড় শুধু অগ্রিম পেমেন্ট করলে প্রযোজ্য, ক্যাশ অন ডেলিভারিতে নয়।",
+   "ছাড় সর্বোচ্চ "+bnum(c.dsc)+" টাকা, পণ্যের দামের বেশি হবে না।",
+   "অগ্রিম বা বাতিল নিয়ে প্রশ্ন থাকলে সরাসরি আমাদের জানান।"].map(x=>h("li",{text:x})))),
+  h("div",{class:"row",style:"gap:10px;margin-top:6px"},h("a",{class:"btn",href:"#shop",text:"শপে যান →"}),h("a",{class:"btn ghost",href:"https://wa.me/"+waNum(S.main.phone),target:"_blank",rel:"noopener",text:"WhatsApp-এ জানুন"})));
+ return f}
 function fillGrid(el,list){el.replaceChildren();if(!list.length){el.style.display="block";el.append(S.q||S.cat?h("div",{class:"empty"},h("b",{text:"কিছু পাওয়া যায়নি"}),"অন্য নাম দিয়ে খুঁজুন।"):emptyShop());return}el.style.display="";const pr=S.q?null:promoCard();list.forEach((p,i)=>{if(pr&&(i===6||(i>6&&(i-6)%10===0)))el.append(promoCard());el.append(card(p))})}
 function catRow(){
  const row=h("div",{class:"cats"});
@@ -782,7 +806,7 @@ function render(soft){
  let el;
  setTitle(S.main.shopName);
  if(v==="home")el=vHome();else if(v==="shop")el=vShop();else if(v==="cart")el=vCart();else if(v==="checkout")el=vCheckout();else if(v==="done")el=vDone();
- else if(v==="track")el=vTrack();else if(v==="menu")el=vMenu();else if(v==="login")el=vLogin();else if(v==="admin-panel")el=vAdmin();else if(v.startsWith("p-"))el=vProduct(v.slice(2));
+ else if(v==="track")el=vTrack();else if(v==="offer")el=vOffer();else if(v==="menu")el=vMenu();else if(v==="login")el=vLogin();else if(v==="admin-panel")el=vAdmin();else if(v.startsWith("p-"))el=vProduct(v.slice(2));
  else if(["about","contact","delivery-return","privacy","terms"].includes(v))el=vPage(v);else el=vHome();
  root.replaceChildren(el);document.body.classList.toggle("wide",v==="admin-panel"&&!!S.editor);annBar();navBar(v);if(gl&&$("grid"))$("grid").scrollLeft=gl;
  if(v!==lastView||soft!==true){if(v!==lastView)window.scrollTo(0,0)}else window.scrollTo(0,keep);
