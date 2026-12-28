@@ -38,6 +38,15 @@ a.nlink{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 
 .btn.lk{padding:4px 9px;min-height:0;font-size:12px;white-space:nowrap}
 
+
+.promo{grid-column:1/-1;display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:var(--r);padding:14px;position:relative;overflow:hidden}
+.promo:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--orange)}
+.pm-b{flex:none;width:84px;height:84px;border-radius:16px;background:var(--orange);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;margin-left:4px}
+.pm-b b{font:700 24px Poppins,'Hind Siliguri',sans-serif}.pm-b small{font-size:11px;opacity:.95}
+.pm-t{min-width:0;flex:1}.pm-t>b{display:block;font-size:16px}.pm-t p{margin:4px 0 10px;font-size:13px;color:#d9d6cf;line-height:1.5}
+.pm-r{display:flex;flex-wrap:wrap;gap:6px}.pm-s{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:99px;padding:3px 10px 3px 4px;font-size:11.5px}
+.pm-s i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+@media(max-width:380px){.promo{flex-direction:column;align-items:flex-start}.pm-b{width:100%;height:auto;flex-direction:row;gap:6px;padding:8px;margin-left:0}}
 </style>
 <style>
 .app{max-width:1040px;margin:0 auto;padding:0 16px}
