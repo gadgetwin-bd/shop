@@ -205,15 +205,18 @@ function emptyShop(){
  if(S.timeout)return h("div",{class:"empty"},h("b",{text:"ডেটা আনতে দেরি হচ্ছে"}),"ইন্টারনেট চেক করে একটু পরে আবার দেখুন।");
  if(S.noConfig)return h("div",{class:"empty"},h("b",{text:"সেটআপ বাকি আছে"}),"firebase-config.js ফাইলে Firebase তথ্য বসান (SETUP গাইড দেখুন)।");
  return h("div",{class:"empty"},h("b",{text:S.editor?"এখনো কোনো প্রোডাক্ট নেই":"নতুন প্রোডাক্ট শীঘ্রই আসছে"}),S.editor?h("div",{},"অ্যাডমিন প্যানেল থেকে প্রথম প্রোডাক্ট যোগ করুন।",h("br"),h("a",{class:"btn sm",style:"margin-top:12px",href:"#admin-panel",text:"প্রোডাক্ট যোগ করুন"})):"")}
+function bnum(n){return String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d])}
 function promoCard(){
  const P=S.pay||{};if(!P.advOn)return null;const dsc=Math.max(0,Math.round(+P.advAmt)||0);if(!dsc)return null;
- const adv=+P.advFix>0?Math.round(+P.advFix):0;
- const st=(n,tx)=>h("div",{class:"pm-s"},h("i",{text:n}),h("span",{text:tx}));
+ const adv=+P.advFix>0?Math.round(+P.advFix):0,lg=safeImg(P.bkashLogo);
  return h("div",{class:"promo",role:"note"},
-  h("div",{class:"pm-b"},h("small",{text:"মূল দামে"}),h("b",{text:"৳"+money(dsc)}),h("small",{text:"ছাড়"})),
-  h("div",{class:"pm-t"},h("b",{text:"অগ্রিম দিন, বাড়তি সাশ্রয় করুন"}),
-   h("p",{text:adv?"মাত্র "+money(adv)+" টাকা (ডেলিভারি চার্জ) অগ্রিম দিলেই পণ্যের মূল দাম থেকে "+money(dsc)+" টাকা ছাড় পাবেন।":"ডেলিভারি চার্জ অগ্রিম দিলে পণ্যের মূল দাম থেকে "+money(dsc)+" টাকা পর্যন্ত ছাড় পাবেন।"}),
-   h("div",{class:"pm-r"},st("১","বিকাশ/নগদে অগ্রিম"),st("২","মূল দামে ছাড়"),st("৩","বাকিটা পণ্য হাতে পেয়ে"))))}
+  h("div",{class:"pm-ray","aria-hidden":"true"}),
+  h("div",{class:"pm-in"},
+   h("div",{class:"pm-l1",text:adv?"ডেলিভারি চার্জ "+bnum(adv)+" টাকা অ্যাডভান্স করলে":"ডেলিভারি চার্জ অ্যাডভান্স করলে"}),
+   h("div",{class:"pm-big",text:bnum(dsc)+" টাকা"}),
+   h("div",{class:"pm-l2",text:"ডিসকাউন্ট!"}),
+   h("div",{class:"pm-rb",text:"প্রোডাক্টের মূল প্রাইস থেকে পাবেন"}),
+   h("div",{class:"pm-ft"},lg?h("img",{src:lg,alt:"",loading:"lazy"}):null,h("span",{text:"সরাসরি বিকাশ পেমেন্টে"}))))}
 function fillGrid(el,list){el.replaceChildren();if(!list.length){el.style.display="block";el.append(S.q||S.cat?h("div",{class:"empty"},h("b",{text:"কিছু পাওয়া যায়নি"}),"অন্য নাম দিয়ে খুঁজুন।"):emptyShop());return}el.style.display="";const pr=S.q?null:promoCard();list.forEach((p,i)=>{if(pr&&(i===6||(i>6&&(i-6)%10===0)))el.append(promoCard());el.append(card(p))})}
 function catRow(){
  const row=h("div",{class:"cats"});
