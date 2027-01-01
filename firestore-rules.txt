@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null && request.auth.uid == 'DXzp96yUfzLKLUdNw4Z5w12tqb23';
+    }
+    match /products/{id}     { allow read: if true; allow write: if admin(); }
+    match /productimgs/{id}  { allow read: if true; allow write: if admin(); }
+    match /banners/{id}      { allow read: if true; allow write: if admin(); }
+    match /settings/{id}     { allow read: if true; allow write: if admin(); }
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['productId','name','rating','text','createdAt'])
+        && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.text is string && request.resource.data.text.size() <= 400;
+      allow update, delete: if admin();
+    }
+    match /orders/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['no','items','subtotal','delivery','total','name','phone','addr','area','note','pay','trx','sender','status','createdAt','disc','adv','due','gender'])
+        && request.resource.data.status == 'new'
+        && request.resource.data.items.size() <= 30
+        && request.resource.data.total is number
+        && request.resource.data.createdAt is number;
+      allow get: if true;
+      allow list: if admin();
+      allow update: if admin() || (
+        resource.data.status in ['new','confirmed']
+        && request.resource.data.status == 'cancelled'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','cancelledAt','cancelBy'])
+        && request.time.toMillis() < resource.data.createdAt + 3600000);
+      allow delete: if admin();
+    }
+    match /ev/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['t','day','vid','pid','cat','c','city','dev','ref','ts'])
+        && request.resource.data.t in ['visit','pv','cart','co']
+        && request.resource.data.day is string && request.resource.data.day.size() == 10
+        && request.resource.data.vid is string && request.resource.data.vid.size() <= 40
+        && request.resource.data.ts is number;
+      allow read, update, delete: if admin();
+    }
+    match /live/{id} {
+      allow create, update: if request.resource.data.keys().hasOnly(['ts','pg','f'])
+        && request.resource.data.ts is number
+        && (!('f' in request.resource.data) || request.resource.data.f is number)
+        && request.resource.data.pg is string && request.resource.data.pg.size() <= 20
+        && id.size() <= 40;
+      allow read, delete: if admin();
+    }
+    match /pv/{pid} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['v'])
+        && request.resource.data.v is map
+        && request.resource.data.v.size() <= 500
+        && pid.size() <= 60;
+      allow delete: if false;
+    }
+    match /owner/{id} { allow read, write: if admin(); }
+  }
+}
